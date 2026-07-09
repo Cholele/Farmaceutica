@@ -1,0 +1,95 @@
+table Ventas
+	lineageTag: 9009781a-1618-4b67-a65d-212c3d2a407c
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: add062f0-e3d8-40f2-9218-813e8be9f93e
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Folio
+		dataType: string
+		lineageTag: 89febaa5-1305-492b-b6cf-22541196f00c
+		summarizeBy: none
+		sourceColumn: Folio
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: string
+		lineageTag: 4ffbdf43-f5d7-4fa6-a588-19aa3a2d179c
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agente
+		dataType: string
+		lineageTag: 89fedb22-3fc5-4ed8-9ebe-7f389f8b288a
+		summarizeBy: none
+		sourceColumn: Agente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: 22855779-51fb-4c10-8440-0dc54825f8fd
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		lineageTag: 93f66107-0e98-421c-8a60-9f8642a55483
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monto
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a04b88b8-8979-46da-a1d1-a5d8fc6c0fdd
+		summarizeBy: sum
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Unidades
+		dataType: int64
+		formatString: 0
+		lineageTag: 8969b29e-0181-4f9c-97fb-025911159899
+		summarizeBy: sum
+		sourceColumn: Unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estatus
+		dataType: string
+		lineageTag: 070f57b9-7589-4d44-b032-5c2cc9445f7b
+		summarizeBy: none
+		sourceColumn: Estatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    dbo_Fact_Ventas = Source{[Schema="dbo",Item="Fact_Ventas"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_Fact_Ventas,{{"Monto", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

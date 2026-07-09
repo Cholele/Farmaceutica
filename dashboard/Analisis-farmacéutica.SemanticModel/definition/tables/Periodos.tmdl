@@ -1,0 +1,50 @@
+table Periodos
+	lineageTag: a44136e2-1356-4baf-9276-9a478cbfae51
+
+	column Periodos
+		lineageTag: 4802670f-d467-4182-a13b-87946caac202
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Periodos Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Periodos Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Periodos Fields'
+		isHidden
+		lineageTag: 2f71aedb-bb6d-476a-a033-fcd6f722105f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Periodos Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Periodos Order'
+		isHidden
+		formatString: 0
+		lineageTag: db2ccbea-771c-475f-970b-ab9ef9df4013
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Periodos = calculated
+		mode: import
+		source =
+				{
+				    ("Cuatrimestral", NAMEOF('Calendario'[Cuatrimestre]), 0),
+				    ("Trimestral", NAMEOF('Calendario'[Trimestre]), 1),
+				    ("Mensual", NAMEOF('Calendario'[MonthShort]), 2),
+				    ("Semanal", NAMEOF('Calendario'[Week]), 3)
+				}
+
+	annotation PBI_Id = 720875d6df0545fcbe22e547235a9dbe
+

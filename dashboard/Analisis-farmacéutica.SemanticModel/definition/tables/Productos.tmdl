@@ -1,0 +1,56 @@
+table Productos
+	lineageTag: 0d71eb48-d9e8-43d4-8263-88b0d6fd15b6
+
+	column ID
+		dataType: string
+		lineageTag: 36d2a308-3e1e-4c3f-87b2-e58acdc2014d
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre
+		dataType: string
+		lineageTag: f3fb6ce8-8b4a-46c0-b261-1aba0bf97d3c
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column FamiliaTerapeutica
+		dataType: string
+		lineageTag: d5fc476d-3f20-44e4-9de6-75c2b374738f
+		summarizeBy: none
+		sourceColumn: FamiliaTerapeutica
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 032f454f-f1ca-45dc-83e5-93c770a2d3d1
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Presentacion
+		dataType: string
+		lineageTag: 9a03666c-0e6e-4ab6-863e-3c13506dfd5e
+		summarizeBy: none
+		sourceColumn: Presentacion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    dbo_Dim_Productos = Source{[Schema="dbo",Item="Dim_Productos"]}[Data]
+				in
+				    dbo_Dim_Productos
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "0b80751108804a5c8419",
+  "position": {
+    "x": 11.017382956371383,
+    "y": 15.551489453994046,
+    "z": 4000,
+    "height": 46,
+    "width": 223.2,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Prima Integral",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "33992bd554477a3b5342"
+}

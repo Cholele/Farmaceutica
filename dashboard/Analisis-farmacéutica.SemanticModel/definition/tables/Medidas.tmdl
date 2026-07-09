@@ -1,0 +1,566 @@
+table Medidas
+	lineageTag: 8a219037-fb82-444c-814b-6ff85c733197
+
+	measure Meta_%Cumplimiento = DIVIDE([Prima Integral], [Meta_Total], 0)
+		formatString: 0%;-0%;0%
+		displayFolder: Metas\Cumplimiento
+		lineageTag: 654c44d2-e4cf-4a2a-9494-90fb2b0e989c
+
+	measure Meta_Diff = ```
+			[Prima Integral] - [Meta_Total] 
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Metas\Cumplimiento
+		lineageTag: e57e0e55-ca26-4cf3-a2d6-fb22f3a6e412
+
+	measure Meta_Total =
+			
+			CALCULATE(
+			    SUM('Metas_Primas'[Meta])
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Metas\Cumplimiento
+		lineageTag: e9c1a32d-d85d-4787-9d1a-74e76e036110
+
+	measure 'Prima Integral' = ```
+			
+			CALCULATE(
+			    SUM('Ventas'[Prima_Neta]), 
+			    'Ventas'[Estatus] = "NUEVO"
+			)
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Primas\Global
+		lineageTag: 9c404517-42b7-44d9-b832-d3ddf7df4f01
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure PI_PM =
+			
+			VAR MesActual = SELECTEDVALUE('Calendario'[Month])
+			VAR AnioActual = SELECTEDVALUE('Calendario'[Year])
+			RETURN
+			CALCULATE(
+			    [Prima Integral],
+			    REMOVEFILTERS('Calendario'),
+			    'Calendario'[Month] = MesActual -1,
+			    'Calendario'[Year] = AnioActual
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Primas\Global
+		lineageTag: 2de4a45e-06fe-4b76-9212-1102d1f535ff
+
+	measure PUbicar = ```
+			
+			CALCULATE(
+			    SUM('Ventas'[Prima_Ubicar]), 
+			    'Ventas'[Estatus] = "NUEVO"
+			)
+			```
+		displayFolder: Primas\Global
+		lineageTag: 6adc1be0-dfe2-4cb4-8d55-1d03ffcc6579
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Meta_Color_% =
+			
+			VAR Porcentaje = [Meta_%Cumplimiento]
+			RETURN
+			SWITCH( TRUE(),
+			    ISBLANK(Porcentaje), "#808080", -- Gris si no hay datos
+			    Porcentaje >= 0.9, "#1D9E75",  -- Verde (90%+)
+			    Porcentaje >= 0.75 && Porcentaje < 0.9, "#BA7517",  -- Naranja (75% a 89%)
+			    Porcentaje >= 0.5 && Porcentaje < 0.75, "#BA7517",  -- Amarillo (75% a 89%)
+			    "#E24B4A"                       -- Rojo (Menos de 50%)
+			)
+		displayFolder: Metas\Card
+		lineageTag: 25bfd1ae-af13-4270-b066-aa6f106d7d46
+
+	measure Meta_Color_Diff =
+			
+			IF( [Meta_Diff] >= 0, "#1D9E75", "#E24B4A" )
+		displayFolder: Metas\Card
+		lineageTag: 14e0b2fc-a5fc-4c37-b243-b1895930f8d4
+
+	measure PI_Vida = ```
+			
+			CALCULATE(
+			    SUM('Ventas'[Prima_Neta]), 
+			    'Ventas'[Estatus] = "NUEVO",
+			    Ventas[Ramo] = 1
+			)
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Primas\Ramos
+		lineageTag: cd950ba4-d830-4943-b318-fbad4979db21
+
+	measure PI_Autos = ```
+			
+			CALCULATE(
+			    SUM('Ventas'[Prima_Neta]), 
+			    'Ventas'[Estatus] = "NUEVO",
+			    Ventas[Ramo] = 3
+			)
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Primas\Ramos
+		lineageTag: 7e2363e1-f1a2-4acd-9a0b-185643ba6a9d
+
+	measure PI_Salud = ```
+			
+			CALCULATE(
+			    SUM('Ventas'[Prima_Neta]), 
+			    'Ventas'[Estatus] = "NUEVO",
+			    Ventas[Ramo] = 2
+			)
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Primas\Ramos
+		lineageTag: 8ed64bca-6555-4009-a5da-4eb6df9f4c0b
+
+	measure PI_Daños = ```
+			
+			CALCULATE(
+			    SUM('Ventas'[Prima_Neta]), 
+			    'Ventas'[Estatus] = "NUEVO",
+			    Ventas[Ramo] = 4
+			)
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Primas\Ramos
+		lineageTag: f716d3d8-f8db-4334-92cb-2ef1e3e02fd0
+
+	measure PI_PY_Daños =
+			
+			VAR SemanaActual = SELECTEDVALUE('Calendario'[Week])
+			VAR AnioActual = SELECTEDVALUE('Calendario'[Year])
+			RETURN
+			CALCULATE(
+			    [PI_Daños],
+			    REMOVEFILTERS('Calendario'),
+			    'Calendario'[Week] = SemanaActual,
+			    'Calendario'[Year] = AnioActual - 1
+			)
+		displayFolder: Primas\Ramos
+		lineageTag: 88f02abc-d58e-4a8c-88ee-4c40ab58945e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PI_PY_Vida =
+			
+			VAR SemanaActual = SELECTEDVALUE('Calendario'[Week])
+			VAR AnioActual = SELECTEDVALUE('Calendario'[Year])
+			RETURN
+			CALCULATE(
+			    [PI_Vida],
+			    REMOVEFILTERS('Calendario'),
+			    'Calendario'[Week] = SemanaActual,
+			    'Calendario'[Year] = AnioActual - 1
+			)
+		displayFolder: Primas\Ramos
+		lineageTag: 782a8fc3-abb4-415a-9396-cafab3da0fd1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PI_PY_Salud =
+			
+			VAR SemanaActual = SELECTEDVALUE('Calendario'[Week])
+			VAR AnioActual = SELECTEDVALUE('Calendario'[Year])
+			RETURN
+			CALCULATE(
+			    [PI_Salud],
+			    REMOVEFILTERS('Calendario'),
+			    'Calendario'[Week] = SemanaActual,
+			    'Calendario'[Year] = AnioActual - 1
+			)
+		displayFolder: Primas\Ramos
+		lineageTag: 0b4e386f-7411-42b6-8119-112f19beb127
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PI_PY_Autos =
+			
+			VAR SemanaActual = SELECTEDVALUE('Calendario'[Week])
+			VAR AnioActual = SELECTEDVALUE('Calendario'[Year])
+			RETURN
+			CALCULATE(
+			    [PI_Autos],
+			    REMOVEFILTERS('Calendario'),
+			    'Calendario'[Week] = SemanaActual,
+			    'Calendario'[Year] = AnioActual - 1
+			)
+		displayFolder: Primas\Ramos
+		lineageTag: 7f862fb3-5291-40f9-92d0-a1361266a217
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Meta_Resta_% = ```
+			
+			
+			Var X = 1 - [Meta_%Cumplimiento]
+			
+			RETURN 
+			IF(X < 0, 0, X)
+			
+			```
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: Metas\Cumplimiento
+		lineageTag: f0b4488f-1565-4759-99e2-ad44b5c53680
+
+	measure Ocultar_Semanas_Futuras =
+			
+			VAR FechaMaximaVentas = CALCULATE(MAX(ventas[Fecha]), ALL(ventas))
+			
+			RETURN
+			IF(MAX('Calendario'[Date]) <= FechaMaximaVentas, 1, 0)
+		formatString: 0
+		lineageTag: 7b5ee412-7ecd-4493-9095-0245d128696d
+
+	measure PI_PY =
+			
+			VAR AnioActual = SELECTEDVALUE('Calendario'[Year])
+			RETURN
+			CALCULATE(
+			    [Prima Integral],
+			    'Calendario'[Year] = AnioActual - 1
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Primas\Global
+		lineageTag: 4c8bfd4d-857b-4999-b354-78e0de6e6b03
+
+	measure PI_PY_Diff = [Prima Integral] - [PI_PY]
+		formatString: #,0
+		displayFolder: Primas\Global
+		lineageTag: 46bb1944-d88f-4116-be4f-f531da06ab71
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Fecha_Corte = MAX(Ventas[Fecha_Corte])
+		displayFolder: Text
+		lineageTag: c7160f3a-675d-435b-b527-ae2d33500429
+
+	measure Periodo = " Resumen Semanal | " & SELECTEDVALUE(Calendario[Year]) & " " & SELECTEDVALUE(Calendario[MonthName])
+		displayFolder: Text
+		lineageTag: cfe0bf6b-1e55-468a-89ac-91c9f35001e9
+
+	measure PY_Color_Diff =
+			
+			IF( [PI_PY_Diff] >= 0, "#1D9E75", "#E24B4A" )
+		displayFolder: Primas\Card
+		lineageTag: d36220b8-da54-4151-97cc-183c0a878f05
+
+	measure Dummy = 1
+		formatString: 0
+		lineageTag: 535fa171-11f9-4d14-984b-009285658fa2
+
+	measure PI_PY_% = DIVIDE([Prima Integral], [PI_PY], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Primas\Global
+		lineageTag: 3901043f-84c7-4be7-a7d3-640d8bc843ce
+
+	measure PY_Color_% =
+			
+			VAR Porcentaje = [PI_PY_%]
+			RETURN
+			SWITCH( TRUE(),
+			    ISBLANK(Porcentaje), "#808080", -- Gris si no hay datos
+			    Porcentaje >= 0.9, "#1D9E75",  -- Verde (90%+)
+			    Porcentaje >= 0.75 && Porcentaje < 0.9, "#BA7517",  -- Naranja (75% a 89%)
+			    Porcentaje >= 0.5 && Porcentaje < 0.75, "#BA7517",  -- Amarillo (75% a 89%)
+			    "#E24B4A"                       -- Rojo (Menos de 50%)
+			)
+		displayFolder: Primas\Card
+		lineageTag: 7cca3271-cf7a-4dab-aa4d-321ec5f2f825
+
+	measure PI_PM_Diff = [Prima Integral] - [PI_PM]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Primas\Global
+		lineageTag: edc3cbd4-e8e2-404f-ad49-c39d5428541c
+
+	measure PI_PM_% = DIVIDE([Prima Integral], [PI_PM], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Primas\Global
+		lineageTag: 907bc7f5-cfb5-4ba3-a82f-7d15201a5bf7
+
+	measure PM_Color_% =
+			
+			VAR Porcentaje = [PI_PM_%]
+			RETURN
+			SWITCH( TRUE(),
+			    ISBLANK(Porcentaje), "#808080", -- Gris si no hay datos
+			    Porcentaje >= 0.9, "#1D9E75",  -- Verde (90%+)
+			    Porcentaje >= 0.75 && Porcentaje < 0.9, "#BA7517",  -- Naranja (75% a 89%)
+			    Porcentaje >= 0.5 && Porcentaje < 0.75, "#BA7517",  -- Amarillo (75% a 89%)
+			    "#E24B4A"                       -- Rojo (Menos de 50%)
+			)
+		displayFolder: Primas\Card
+		lineageTag: deed238e-9da9-4811-b1ab-ec2be6cdaef5
+
+	measure PM_Color_Diff =
+			
+			IF( [PI_PM_Diff] >= 0, "#1D9E75", "#E24B4A" )
+		displayFolder: Primas\Card
+		lineageTag: 2b6d9a37-a31d-463e-b8bb-88a34221862a
+
+	measure Meta_Resta_Diff = ```
+			[Meta_Total] - [Prima Integral]
+			
+			
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Metas\Cumplimiento
+		lineageTag: a4a4cbb8-9d0f-464f-96d7-3c9c01b81b25
+
+	measure Card_SVG_%Meta_Ramo = ```
+			
+			-- 1. CONFIGURACIÓN DE ESTILO
+			VAR ColorTexto = "#E6E6E6"      -- Color de tu fuente
+			VAR Fuente = "DIN"
+			VAR TamanoTexto = "12"
+			VAR RadioCuadrito = "3"         -- Redondeado de las esquinas
+			
+			-- 2. COLORES DEFINIDOS POR TI
+			VAR ColBajo     = "#D64550"
+			VAR ColMedio    = "#E1C233"     -- Amarillo
+			VAR ColProximo  = "#E66C37"
+			VAR ColSuperado = "#065F22"
+			
+			-- 3. DIMENSIONES DEL LIENZO Y DESPLAZAMIENTO
+			VAR Ancho = 800                 -- Aumenté un poco el ancho por el texto extra
+			VAR Altura = 25
+			VAR Offset = 110                -- Espacio que ocupa "% Cumplimiento: "
+			
+			RETURN
+			"data:image/svg+xml;utf8,
+			<svg xmlns='http://www.w3.org/2000/svg' width='" & Ancho & "' height='" & Altura & "'>
+			  
+			  <text x='0' y='16' font-family='" & Fuente & "' font-size='" & TamanoTexto & "' font-weight='bold' fill='" & ColorTexto & "'>% Cumplimiento:</text>
+			
+			  <rect x='" & 0 + Offset & "' y='4' width='14' height='14' rx='" & RadioCuadrito & "' fill='" & ColBajo & "' />
+			  <text x='" & 20 + Offset & "' y='16' font-family='" & Fuente & "' font-size='" & TamanoTexto & "' fill='" & ColorTexto & "'>Bajo (&lt;50%)</text>
+			
+			  <rect x='" & 115 + Offset & "' y='4' width='14' height='14' rx='" & RadioCuadrito & "' fill='" & ColMedio & "' />
+			  <text x='" & 135 + Offset & "' y='16' font-family='" & Fuente & "' font-size='" & TamanoTexto & "' fill='" & ColorTexto & "'>Medio (50% - 75%)</text>
+			
+			  <rect x='" & 275 + Offset & "' y='4' width='14' height='14' rx='" & RadioCuadrito & "' fill='" & ColProximo & "' />
+			  <text x='" & 295 + Offset & "' y='16' font-family='" & Fuente & "' font-size='" & TamanoTexto & "' fill='" & ColorTexto & "'>Próximo (&gt;75%)</text>
+			
+			  <rect x='" & 425 + Offset & "' y='4' width='14' height='14' rx='" & RadioCuadrito & "' fill='" & ColSuperado & "' />
+			  <text x='" & 445 + Offset & "' y='16' font-family='" & Fuente & "' font-size='" & TamanoTexto & "' fill='" & ColorTexto & "'>Superado (&gt;=100%)</text>
+			
+			</svg>"
+			```
+		displayFolder: Report
+		lineageTag: 2a6993ce-bd1f-4c8d-a6a4-f97391488a71
+		dataCategory: ImageUrl
+
+	measure Meta_Color_Resta_Diff =
+			
+			IF( [Meta_Resta_Diff] >= 0, "#E24B4A","#1D9E75" )
+		displayFolder: Metas\Card
+		lineageTag: 91f8ce53-7dae-4986-94bd-5d0428da358c
+
+	measure Ramo_Color =
+			
+			VAR RamoSeleccionado = SELECTEDVALUE('Ramos'[Abreviado])
+			RETURN
+			    SWITCH (
+			        RamoSeleccionado,
+			        "VID", "#085225",
+			        "GMM", "#002D74",
+			        "PAT-AUTOS", "#FC6C25",
+			        "PAT-DAÑOS", "#652B98",
+			        "#BDBDBD" -- Color gris por defecto si no hay selección o no coincide
+			    )
+		displayFolder: Report
+		lineageTag: 168e888f-8e63-447b-891c-fd8b1b5f284d
+
+	measure Card_SVG_%Meta_Grupo = ```
+			
+			-- 1. Configuraciones de Diseño
+			VAR _AnchoTotal = 380 
+			VAR _AltoFila = 25    
+			VAR _MargenSuperior = 60
+			VAR _AnchoBarraMax = 180
+			VAR _PosicionBarraX = 110
+			
+			-- 2. Tabla de datos
+			VAR _TablaGrupos = CALCULATETABLE(VALUES('Grupos'[Nombre]), ALL('Grupos'[Nombre]))
+			
+			-- 3. Generación de Filas
+			VAR _FilasSVG = 
+			    CONCATENATEX(
+			        _TablaGrupos,
+			        VAR _Nombre = 'Grupos'[Nombre]
+			        VAR _Pct = CALCULATE([Meta_%Cumplimiento], 'Grupos'[Nombre] = _Nombre)
+			        
+			        -- Lógica de colores según tus 4 rangos
+			        VAR _Color = 
+			            SWITCH( TRUE(),
+			                ISBLANK(_Pct), "%23808080",                 -- Gris 
+			                _Pct >= 0.9, "%23065F22",                   -- Verde (90%+)
+			                _Pct >= 0.75 && _Pct < 0.9, "%23E66C37",    -- Naranja (75% a 89%)
+			                _Pct >= 0.50 && _Pct < 0.75, "%23E1C233",   -- Amarillo (50% a 74%)
+			                "%23D64550"  
+			            )
+			        
+			        VAR _AnchoRelleno = MIN(1, MAX(0, _Pct)) * _AnchoBarraMax
+			        -- CAMBIO CLAVE: Ranking por porcentaje descendente. 
+			        -- Se suma un valor ínfimo basado en el nombre para evitar solapamientos en empates.
+			        VAR _Indice = 
+			            RANKX(
+			                _TablaGrupos, 
+			                [Meta_%Cumplimiento] + (UNICODE(LEFT('Grupos'[Nombre], 1)) * 0.000001), 
+			                , 
+			                DESC
+			            )
+			        VAR _Y = (_Indice - 1) * _AltoFila + _MargenSuperior
+			
+			        RETURN
+			        "<g>
+			            <circle cx='20' cy='" & _Y - 5 & "' r='6' fill='" & _Color & "' />
+			            <text x='40' y='" & _Y & "' fill='%23555' font-family='Segoe UI' font-size='13'>" & _Nombre & "</text>
+			            <rect x='" & _PosicionBarraX & "' y='" & _Y - 12 & "' width='" & _AnchoBarraMax & "' height='14' rx='7' fill='%23EBEBEB' />
+			            <rect x='" & _PosicionBarraX & "' y='" & _Y - 12 & "' width='" & _AnchoRelleno & "' height='14' rx='7' fill='" & _Color & "' />
+			            <text x='" & (_PosicionBarraX + _AnchoBarraMax + 10) & "' y='" & _Y & "' fill='" & _Color & "' font-family='Segoe UI' font-weight='bold' font-size='14'>" 
+			                & FORMAT(_Pct * 100, "0.0") & "%25" 
+			            & "</text>
+			        </g>",
+			        ""
+			    )
+			
+			-- 4. Encabezados y LEYENDA (Sin usar símbolos que rompan el XML)
+			VAR _Header = "<text x='10' y='25' fill='%23444' font-family='Segoe UI' font-size='18' font-weight='bold'></text>"
+			
+			VAR _LegendY = (COUNTROWS(_TablaGrupos) * _AltoFila) + _MargenSuperior + 10
+			VAR _Legend = "<g transform='translate(10, " & _LegendY & ")'>
+			        <rect x='0' y='0' width='10' height='10' rx='2' fill='%23D64550' /> 
+			        <text x='15' y='9' fill='%23777' font-family='Segoe UI' font-size='10'>Menor 50%25 Riesgo</text>
+			        
+			        <rect x='110' y='0' width='10' height='10' rx='2' fill='%23E1C233' /> 
+			        <text x='125' y='9' fill='%23777' font-family='Segoe UI' font-size='10'>50-75%25 Alerta</text>
+			        
+			        <rect x='215' y='0' width='10' height='10' rx='2' fill='%23E66C37' /> 
+			        <text x='230' y='9' fill='%23777' font-family='Segoe UI' font-size='10'>75-90%25 Proximo</text>
+			        
+			        <rect x='325' y='0' width='10' height='10' rx='2' fill='%23065F22' /> 
+			        <text x='340' y='9' fill='%23777' font-family='Segoe UI' font-size='10'>Mayor 100%25 Superado</text>
+			    </g>"
+			
+			-- 5. Ensamblaje final (UTF-8 Directo)
+			VAR _AltoCanvas = _LegendY + 40
+			VAR _SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & _AnchoTotal & " " & _AltoCanvas & "'>" 
+			           & _Header & _FilasSVG & _Legend & "</svg>"
+			
+			RETURN _SVG
+			```
+		displayFolder: Report
+		lineageTag: bb7bd392-b20e-4cee-af9c-7d06ebc2437e
+		dataCategory: ImageUrl
+
+	measure Card_SVG_%Meta_Ramos = ```
+			
+			-- 1. Configuraciones de Diseño
+			VAR _AnchoTotal = 580
+			VAR _AltoFila = 25    
+			VAR _MargenSuperior = 60
+			VAR _AnchoBarraMax = 280
+			VAR _PosicionBarraX = 120
+			
+			-- 2. Tabla de datos
+			VAR _TablaGrupos = 
+			    CALCULATETABLE(
+			        VALUES('Ramos'[Abreviado]), 
+			        ALL('Ramos'[Abreviado]),
+			        'Ramos'[Abreviado] <> "PYM" -- <--- CAMBIO AQUÍ
+			    )
+			-- 3. Generación de Filas
+			VAR _FilasSVG = 
+			    CONCATENATEX(
+			        _TablaGrupos,
+			        VAR _Nombre = 'Ramos'[Abreviado]
+			        VAR _Pct = CALCULATE([Meta_%Cumplimiento], 'Ramos'[Abreviado] = _Nombre)
+			        
+			        -- Lógica de colores según tus 4 rangos
+			        VAR _Color = 
+			            SWITCH( TRUE(),
+			                ISBLANK(_Pct), "%23808080",                 -- Gris 
+			                _Pct >= 0.9, "%23065F22",                   -- Verde (90%+)
+			                _Pct >= 0.75 && _Pct < 0.9, "%23E66C37",    -- Naranja (75% a 89%)
+			                _Pct >= 0.50 && _Pct < 0.75, "%23E1C233",   -- Amarillo (50% a 74%)
+			                "%23D64550"  
+			            )
+			        
+			        VAR _AnchoRelleno = MIN(1, MAX(0, _Pct)) * _AnchoBarraMax
+			        -- CAMBIO CLAVE: Ranking por porcentaje descendente. 
+			        -- Se suma un valor ínfimo basado en el nombre para evitar solapamientos en empates.
+			        VAR _Indice = 
+			            RANKX(
+			                _TablaGrupos, 
+			                [Meta_%Cumplimiento] + (UNICODE(LEFT('Ramos'[Abreviado], 1)) * 0.000001), 
+			                , 
+			                DESC
+			            )
+			        VAR _Y = (_Indice - 1) * _AltoFila + _MargenSuperior
+			
+			        RETURN
+			        "<g>
+			            <circle cx='20' cy='" & _Y - 5 & "' r='6' fill='" & _Color & "' />
+			            <text x='40' y='" & _Y & "' fill='%23FFF' font-family='Segoe UI' font-size='13'>" & _Nombre &"</text>
+			            <rect x='" & _PosicionBarraX & "' y='" & _Y - 12 & "' width='" & _AnchoBarraMax & "' height='14' rx='7' fill='%23EBEBEB' />
+			            <rect x='" & _PosicionBarraX & "' y='" & _Y - 12 & "' width='" & _AnchoRelleno & "' height='14' rx='7' fill='" & _Color & "' />
+			            <text x='" & (_PosicionBarraX + _AnchoBarraMax + 10) & "' y='" & _Y & "' fill='" & _Color & "' font-family='Segoe UI' font-weight='bold' font-size='14'>" 
+			                & FORMAT(_Pct * 100, "0") & "%25" 
+			            & "</text>
+			        </g>",
+			        ""
+			    )
+			
+			-- 4. Encabezados y LEYENDA (Sin usar símbolos que rompan el XML)
+			VAR _Header = "<text x='10' y='25' fill='%23FFF' font-family='Segoe UI' font-size='18' font-weight='bold'>Metas por semaforo</text>"
+			
+			VAR _LegendY = (COUNTROWS(_TablaGrupos) * _AltoFila) + _MargenSuperior + 10
+			VAR _Legend = "<g transform='translate(10, " & _LegendY & ")'>
+			        <rect x='0' y='0' width='10' height='10' rx='2' fill='%23D64550' /> 
+			        <text x='15' y='9' fill='%23FFF' font-family='Segoe UI' font-size='10'>Menor 50%25 Riesgo</text>
+			        
+			        <rect x='110' y='0' width='10' height='10' rx='2' fill='%23E1C233' /> 
+			        <text x='125' y='9' fill='%23FFF' font-family='Segoe UI' font-size='10'>50-75%25 Alerta</text>
+			        
+			        <rect x='215' y='0' width='10' height='10' rx='2' fill='%23E66C37' /> 
+			        <text x='230' y='9' fill='%23FFF' font-family='Segoe UI' font-size='10'>75-90%25 Proximo</text>
+			        
+			        <rect x='325' y='0' width='10' height='10' rx='2' fill='%23065F22' /> 
+			        <text x='340' y='9' fill='%23FFF' font-family='Segoe UI' font-size='10'>Mayor 100%25 Superado</text>
+			    </g>"
+			
+			-- 5. Ensamblaje final (UTF-8 Directo)
+			VAR _AltoCanvas = _LegendY + 40
+			VAR _SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " & _AnchoTotal & " " & _AltoCanvas & "'>" 
+			           & _Header & _FilasSVG & _Legend & "</svg>"
+			
+			RETURN _SVG
+			```
+		displayFolder: Report
+		lineageTag: c22c6972-e174-4644-a5ca-56fcc98fd362
+
+	measure PI_PY_%2 = IF([PI_PY_Diff] < 0, DIVIDE([Prima Integral], [PI_PY], 0) - 1, DIVIDE([Prima Integral], [PI_PY], 0))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Primas\Global
+		lineageTag: e3c22ce5-4b16-4744-abf1-6bca1d250872
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

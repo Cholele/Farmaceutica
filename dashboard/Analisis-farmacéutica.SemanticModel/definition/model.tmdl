@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-MX
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Medidas","Agentes","Calendario","Clientes","Productos","Ventas","Metas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Medidas
+ref table Periodos
+ref table Agentes
+ref table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
+ref table LocalDateTable_84862e50-a2fc-4b09-8471-0a1a99d34f05
+ref table Calendario
+ref table LocalDateTable_e62b10ac-321f-40ea-8092-520249385701
+ref table Clientes
+ref table Productos
+ref table Ventas
+ref table Metas
+
+ref cultureInfo en-US
+

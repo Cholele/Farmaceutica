@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "33992bd554477a3b5342",
+  "position": {
+    "x": 457.38029540658982,
+    "y": 171.27739003408539,
+    "z": 2500,
+    "height": 133.24243899799816,
+    "width": 283.14018287074606,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Card - Total PIntegral",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "e2eced38e0d2721330be"
+}

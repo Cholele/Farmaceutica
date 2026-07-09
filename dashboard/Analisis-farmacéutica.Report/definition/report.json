@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU02",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU02",
+          "path": "BaseThemes/CY26SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "autos_white48334279359075794.png",
+          "path": "autos_white48334279359075794.png",
+          "type": "Image"
+        },
+        {
+          "name": "Autos054266002602463725.png",
+          "path": "Autos054266002602463725.png",
+          "type": "Image"
+        },
+        {
+          "name": "Autos578591692454907.png",
+          "path": "Autos578591692454907.png",
+          "type": "Image"
+        },
+        {
+          "name": "Autos8725638025873548.png",
+          "path": "Autos8725638025873548.png",
+          "type": "Image"
+        },
+        {
+          "name": "Autos9823647216467243.png",
+          "path": "Autos9823647216467243.png",
+          "type": "Image"
+        },
+        {
+          "name": "da_os_white09485867371423595.png",
+          "path": "da_os_white09485867371423595.png",
+          "type": "Image"
+        },
+        {
+          "name": "Danyos26704676397014415.png",
+          "path": "Danyos26704676397014415.png",
+          "type": "Image"
+        },
+        {
+          "name": "Danyos2910888833182853.png",
+          "path": "Danyos2910888833182853.png",
+          "type": "Image"
+        },
+        {
+          "name": "Danyos6300093890532176.png",
+          "path": "Danyos6300093890532176.png",
+          "type": "Image"
+        },
+        {
+          "name": "Danyos7910091553650653.png",
+          "path": "Danyos7910091553650653.png",
+          "type": "Image"
+        },
+        {
+          "name": "flag_white09547920865415638.png",
+          "path": "flag_white09547920865415638.png",
+          "type": "Image"
+        },
+        {
+          "name": "flag_white2702815804491383.png",
+          "path": "flag_white2702815804491383.png",
+          "type": "Image"
+        },
+        {
+          "name": "flag_white6062649590900354.png",
+          "path": "flag_white6062649590900354.png",
+          "type": "Image"
+        },
+        {
+          "name": "gmm_white16643329559462705.png",
+          "path": "gmm_white16643329559462705.png",
+          "type": "Image"
+        },
+        {
+          "name": "Gmm007793591813659684.png",
+          "path": "Gmm007793591813659684.png",
+          "type": "Image"
+        },
+        {
+          "name": "Gmm9023120591171128.png",
+          "path": "Gmm9023120591171128.png",
+          "type": "Image"
+        },
+        {
+          "name": "Gmm9654974535547738.png",
+          "path": "Gmm9654974535547738.png",
+          "type": "Image"
+        },
+        {
+          "name": "Gmm9861221099302401.png",
+          "path": "Gmm9861221099302401.png",
+          "type": "Image"
+        },
+        {
+          "name": "Icon_Vida3983086214881195.png",
+          "path": "Icon_Vida3983086214881195.png",
+          "type": "Image"
+        },
+        {
+          "name": "Logo1_White9659893790129901.png",
+          "path": "Logo1_White9659893790129901.png",
+          "type": "Image"
+        },
+        {
+          "name": "Vida2234300919100034.png",
+          "path": "Vida2234300919100034.png",
+          "type": "Image"
+        },
+        {
+          "name": "Vida5093430317396348.png",
+          "path": "Vida5093430317396348.png",
+          "type": "Image"
+        },
+        {
+          "name": "Vida6476825962196202.png",
+          "path": "Vida6476825962196202.png",
+          "type": "Image"
+        },
+        {
+          "name": "Vida6608892014377615.png",
+          "path": "Vida6608892014377615.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

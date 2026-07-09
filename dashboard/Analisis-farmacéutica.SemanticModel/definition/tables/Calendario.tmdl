@@ -1,0 +1,237 @@
+table Calendario
+	lineageTag: 38a6e178-8b55-4577-9d82-5d29e578f2cf
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 15c764bb-ffcb-4f8f-8410-85d3e3faba44
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variation
+			isDefault
+			relationship: f04ef6bc-3ec3-4195-83db-742523ce0258
+			defaultHierarchy: LocalDateTable_e62b10ac-321f-40ea-8092-520249385701.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: string
+		lineageTag: b3f35e6a-d132-4c46-b700-fd6b46646ef0
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: cdf51867-ffd5-4685-97e6-3d43973d59bb
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 15f53e3e-fa38-4e24-9a30-e25f53bc8397
+		summarizeBy: sum
+		sourceColumn: Semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cuatrimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: d7fca4c5-d0a8-4f15-9154-347df26e77ff
+		summarizeBy: sum
+		sourceColumn: Cuatrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: c52a375d-8fa6-4eb6-8238-ad6ce8f98533
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: a0696afa-d48d-4c9a-a76e-a1b5a02c8ac7
+		summarizeBy: sum
+		sourceColumn: Bimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 35aef3ec-045a-4387-b90d-38afa7b8cf3d
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 553ebbe1-55e7-431c-b156-4b683028a578
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		lineageTag: 6b3b7d3f-a052-47f8-9fba-25d79178720f
+		summarizeBy: none
+		sourceColumn: MonthShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		dataType: string
+		lineageTag: 24c191a8-42e3-48c4-8d1f-27404d8f13fc
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: f49d404c-f12c-4d3a-9f94-322ffa5f42ff
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: d8d7a6f2-d25e-4826-978f-d60f042b4fcb
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: 4400a50b-ac5d-4d73-8c10-2795be179d0f
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayShort
+		dataType: string
+		lineageTag: b1ddbb00-513d-4c49-a9c8-123a93038923
+		summarizeBy: none
+		sourceColumn: DayShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthOfSemestre
+		dataType: int64
+		formatString: 0
+		lineageTag: d35ad5b7-547b-4ab5-a201-9de08b81dce2
+		summarizeBy: sum
+		sourceColumn: MonthOfSemestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthOfCuatrimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 5259887f-475a-4520-bc59-66a17dc00546
+		summarizeBy: sum
+		sourceColumn: MonthOfCuatrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthOfTrimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 405c2da4-f464-497c-907f-2265d24b8631
+		summarizeBy: sum
+		sourceColumn: MonthOfTrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthOfBimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f83d986-f1a3-48c4-bea3-77d3e3f48c45
+		summarizeBy: sum
+		sourceColumn: MonthOfBimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6c9c393d-8d92-4428-8b13-6649422580eb
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekday
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 18aa7e36-f137-481d-8f05-43b815026d33
+		summarizeBy: none
+		sourceColumn: IsWeekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfCuatrimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b455bd81-cbf1-4498-9cc0-72dd6e9aa88a
+		summarizeBy: sum
+		sourceColumn: WeekOfCuatrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfTrimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b3c075f4-bb6c-4405-a481-7f630522e166
+		summarizeBy: sum
+		sourceColumn: WeekOfTrimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d6d93c8-686a-4d08-a7d4-f890b1f01533
+		summarizeBy: sum
+		sourceColumn: WeekOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    dbo_Dim_Calendario = Source{[Schema="dbo",Item="Dim_Calendario"]}[Data],
+				    #"Duplicated Column" = Table.DuplicateColumn(dbo_Dim_Calendario, "DateKey", "DateKey - Copy"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Duplicated Column",{"DateKey - Copy", "DateKey", "Year", "Semestre", "Cuatrimestre", "Trimestre", "Bimestre", "Month", "MonthName", "MonthShort", "Season", "Week", "Day", "DayName", "DayShort", "MonthOfSemestre", "MonthOfCuatrimestre", "MonthOfTrimestre", "MonthOfBimestre", "IsWeekend", "IsWeekday", "WeekOfCuatrimestre", "WeekOfTrimestre", "WeekOfMonth", "Fact_Metas", "Fact_Ventas"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"DateKey - Copy", "Fecha"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Fecha", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

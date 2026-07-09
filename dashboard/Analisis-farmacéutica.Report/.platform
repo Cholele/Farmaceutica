@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Analisis-farmacéutica"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "83f0f961-a1de-43eb-9285-e58fde2062d4"
+  }
+}

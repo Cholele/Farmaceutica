@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 61.33278315690935
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2701.4326763020426,
+            "y": 386.5667221000154
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "8a219037-fb82-444c-814b-6ff85c733197",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 2973.3911874538962,
+            "y": 382.62503350458366
+          },
+          "nodeIndex": "Periodos",
+          "nodeLineageTag": "a44136e2-1356-4baf-9276-9a478cbfae51",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1340.2078806210084,
+            "y": 672.48498925215563
+          },
+          "nodeIndex": "Agentes",
+          "nodeLineageTag": "db9f6688-8a07-42a8-add0-d2cbd68a98a3",
+          "size": {
+            "height": 186.47070997722687,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 340.64175256385204,
+            "y": 284.11509047823404
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "38a6e178-8b55-4577-9d82-5d29e578f2cf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 931.58687599258531,
+            "y": 0
+          },
+          "nodeIndex": "Clientes",
+          "nodeLineageTag": "5ca15b9c-c8e3-4968-806c-593b8a52a846",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 42.842751738781431,
+            "y": 0
+          },
+          "nodeIndex": "Metas",
+          "nodeLineageTag": "32d4702e-5262-40c5-9dc5-4cb443667b47",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 778.33196111208179,
+            "y": 918.05534647790171
+          },
+          "nodeIndex": "Productos",
+          "nodeLineageTag": "0d71eb48-d9e8-43d4-8263-88b0d6fd15b6",
+          "size": {
+            "height": 206.76464501138662,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 866.09985378074362,
+            "y": 399.114055671805
+          },
+          "nodeIndex": "Ventas",
+          "nodeLineageTag": "9009781a-1618-4b67-a65d-212c3d2a407c",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 44.348225146334777,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

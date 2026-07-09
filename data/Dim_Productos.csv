@@ -1,0 +1,33 @@
+﻿ID,Nombre,FamiliaTerapeutica,Tipo,Presentacion
+P-001,CardioControl 50mg,Cardiovascular,Patente,Caja 30 tabletas
+P-002,GlucoStop XR,Diabetes,Patente,Caja 60 tabletas
+P-003,OncoVital 100mg,Oncología,Patente,Ampolla 5ml
+P-004,AmoxiGenerico 500mg,Antibióticos,Genérico,Caja 20 cápsulas
+P-005,DolorEx Forte,Analgésicos,Genérico,Caja 10 tabletas
+P-006,NeuroCalm Plus,Sistema Nervioso,Patente,Caja 30 tabletas
+P-007,Dermacort Crema,Dermatología,Patente,Tubo 50g
+P-008,Ciprofloxacino 500mg,Antibióticos,Genérico,Caja 14 tabletas
+P-009,Insulina G-Pro,Diabetes,Patente,Frasco 10ml
+P-010,Hipertenso-B,Cardiovascular,Genérico,Caja 30 tabletas
+P-011,Pediatra-C jarabe,Pediatría,Patente,Frasco 120ml
+P-012,Vitamina C 1000mg,Suplementos,Genérico,Caja 20 efervescentes
+P-013,Gastric-Care,Gastroenterología,Patente,Caja 14 tabletas
+P-014,Respiral Bronquial,Respiratorio,Patente,Jarabe 150ml
+P-015,Paracetamol 500mg,Analgésicos,Genérico,Caja 10 tabletas
+P-016,AlergiFree,Antihistamínicos,Patente,Caja 20 tabletas
+P-017,Loratadina 10mg,Antihistamínicos,Genérico,Caja 10 tabletas
+P-018,OsteoFuerte,Reumatología,Patente,Caja 30 tabletas
+P-019,Oftalmo-Limp,Oftalmología,Patente,Gotero 15ml
+P-020,Complejo B Generico,Suplementos,Genérico,Caja 50 tabletas
+P-021,BroncoStop Jarabe,Respiratorio,Genérico,Frasco 200ml
+P-022,InmunoBoost,Suplementos,Patente,Caja 30 cápsulas
+P-023,DermoClean Jabón,Dermatología,Genérico,Barra 100g
+P-024,CardioSafe 10mg,Cardiovascular,Patente,Caja 28 tabletas
+P-025,Antifúngico Crema,Dermatología,Genérico,Tubo 30g
+P-026,GastroRelief,Gastroenterología,Genérico,Caja 20 sobres
+P-027,Pediatric-Z,Pediatría,Patente,Gotero 30ml
+P-028,NeuroFocus,Sistema Nervioso,Patente,Caja 40 cápsulas
+P-029,AntiInflamatorio 200mg,Analgésicos,Genérico,Caja 15 tabletas
+P-030,Oftalmo-Limp Plus,Oftalmología,Patente,Gotero 20ml
+P-031,Diabetes-Reg,Diabetes,Genérico,Caja 30 tabletas
+P-032,Vitalidad Senior,Suplementos,Patente,Frasco 60 cápsulas

@@ -1,0 +1,40 @@
+relationship 2e6282d2-6387-4108-97ad-4fa1229fe4e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Agentes.FechaIngreso
+	toColumn: LocalDateTable_84862e50-a2fc-4b09-8471-0a1a99d34f05.Date
+
+relationship f04ef6bc-3ec3-4195-83db-742523ce0258
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Fecha
+	toColumn: LocalDateTable_e62b10ac-321f-40ea-8092-520249385701.Date
+
+relationship 7eef3ab2-03ce-44e7-966a-f61b0e2c3797
+	fromColumn: Ventas.Agente
+	toColumn: Agentes.ID
+
+	annotation PBI_IsFromSource = FS
+
+relationship d48933d4-c75d-4572-b1da-d92ffa60f13f
+	fromColumn: Ventas.DateKey
+	toColumn: Calendario.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3a9441c0-c636-4e07-8130-51b4e7b1adca
+	fromColumn: Ventas.Cliente
+	toColumn: Clientes.ID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1fe189b1-0dfe-43f1-be0b-d53057d99fa2
+	fromColumn: Ventas.Producto
+	toColumn: Productos.ID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 277803ef-5f80-cb7a-cc88-b672793132b9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Metas.DateKey
+	toColumn: Calendario.DateKey
+

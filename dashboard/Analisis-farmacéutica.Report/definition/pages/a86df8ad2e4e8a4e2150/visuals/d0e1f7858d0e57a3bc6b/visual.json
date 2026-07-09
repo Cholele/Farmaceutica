@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "d0e1f7858d0e57a3bc6b",
+  "position": {
+    "x": 20.5,
+    "y": 403.22304508278478,
+    "z": 2000,
+    "height": 185.77695491721522,
+    "width": 308.03861256991934,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "CY vs PY",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "2bbffc480a08b7ed27e0"
+}

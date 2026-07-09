@@ -1,0 +1,49 @@
+table Clientes
+	lineageTag: 5ca15b9c-c8e3-4968-806c-593b8a52a846
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: bc1baded-9da1-4f6c-bf46-9ad9c94f4cb0
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre
+		dataType: string
+		lineageTag: 418bc041-8d5f-49c2-85a7-2e08630438bf
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: a442a2d3-c71b-4079-95b4-dd87f55e47eb
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 9cc508f5-0b21-4cb1-ac45-b953851e6bce
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    dbo_Dim_Clientes = Source{[Schema="dbo",Item="Dim_Clientes"]}[Data]
+				in
+				    dbo_Dim_Clientes
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

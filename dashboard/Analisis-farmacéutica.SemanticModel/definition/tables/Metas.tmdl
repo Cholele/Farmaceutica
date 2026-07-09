@@ -1,0 +1,46 @@
+table Metas
+	lineageTag: 32d4702e-5262-40c5-9dc5-4cb443667b47
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d9f51f43-7e74-48e3-9e90-e723b93ce63f
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 98a33828-cc60-4017-adca-fafaa30da561
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meta
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8de5a8a6-cf5b-46a4-9206-061aeb6544b6
+		summarizeBy: sum
+		sourceColumn: Meta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition Metas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\data\Fact_metas.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", Int64.Type}, {"DateKey", Int64.Type}, {"Meta", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "7ac85707ede5699e4b27",
+  "position": {
+    "x": 761.25,
+    "y": 321.60037990930323,
+    "z": 2000,
+    "height": 782.89962009069677,
+    "width": 330,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Autos_Section",
+    "groupMode": "ScaleMode"
+  }
+}

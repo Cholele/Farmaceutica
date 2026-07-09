@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Fecha",
+  "name": "6f341fc576369be15a99",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "43a01022411a285dc082",
+      "8ac5f775253b41477908",
+      "f573a5f4c3119c33017a",
+      "4da682a49b59b6d00e5d",
+      "39831b38e8063898d120",
+      "36e08c65a142b750d51a",
+      "045424114158a7a50ac4",
+      "97bba0687300d8711e87",
+      "d41f68c8d32770e1e110",
+      "f27d809dac19c74e3030",
+      "e1a3dc1704738b774023",
+      "8382911f0072881171ac"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "7094a401ee0ad5d85a8e",
+    "sections": {
+      "7094a401ee0ad5d85a8e": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "0df414390c9347481455": {
+            "isHidden": false
+          },
+          "65ca6e2c4c8683380491": {
+            "isHidden": false,
+            "children": {
+              "43a01022411a285dc082": {
+                "isHidden": false
+              },
+              "8ac5f775253b41477908": {
+                "isHidden": true
+              },
+              "f573a5f4c3119c33017a": {
+                "isHidden": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

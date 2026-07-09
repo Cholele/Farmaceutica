@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "7accdd3c99a7094cbbd6",
+  "position": {
+    "x": 157.77777777777783,
+    "y": 111.11111111111109,
+    "z": 3000,
+    "height": 210.44444444444446,
+    "width": 255.55555555555554,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "F_PVentas",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "8730cfabd3b17d7ced33",
+  "isHidden": true
+}

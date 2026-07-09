@@ -1,0 +1,121 @@
+﻿ID,Nombre,Tipo,Region
+1,Farmacias del Ahorro - Suc. Central,Cadena Farmacéutica,Tuxtla Gutiérrez
+2,Hospital Regional Dr. Gilberto Gómez,Sector Público,Tuxtla Gutiérrez
+3,Distribuidora FarmaChiapas S.A.,Distribuidor,Regional
+4,"Farmacia Independiente ""La Fe""",Farmacia Independiente,San Cristóbal
+5,Clínica Privada Sanatorio Muñoa,Hospital Privado,Tuxtla Gutiérrez
+6,Farmacias Guadalajara - Matriz,Cadena Farmacéutica,Nacional
+7,Centro de Salud Rural Ixtapa,Sector Público,Ixtapa
+8,"Farmacia ""Vida Sana""",Farmacia Independiente,Tapachula
+9,Hospital de Especialidades Pediátricas,Sector Público,Tuxtla Gutiérrez
+10,Droguería del Sur,Distribuidor,Regional
+11,Farmacias Similares - Suc. 402,Cadena Farmacéutica,Chiapas
+12,Clínica Médica del Sol,Hospital Privado,San Cristóbal
+13,"Farmacia ""La Esperanza""",Farmacia Independiente,Comitán
+14,ISSSTE Clínica Hospital Tuxtla,Sector Público,Tuxtla Gutiérrez
+15,Distribuidora Médica del Sureste,Distribuidor,Regional
+16,Farmacia Dermatológica Elite,Farmacia Especializada,Tuxtla Gutiérrez
+17,Sanatorio Médico del Carmen,Hospital Privado,Tapachula
+18,"Botica ""San Judas""",Farmacia Independiente,Palenque
+19,Farmacias Benavides - Suc. Centro,Cadena Farmacéutica,Nacional
+20,Clínica Materno Infantil,Hospital Privado,Tuxtla Gutiérrez
+21,Farmacias del Ahorro - Suc. Norte,Cadena Farmacéutica,Tuxtla Gutiérrez
+22,Farmacias del Ahorro - Suc. Sur,Cadena Farmacéutica,Tuxtla Gutiérrez
+23,Farmacias del Ahorro - Suc. Oriente,Cadena Farmacéutica,Tuxtla Gutiérrez
+24,Farmacias del Ahorro - Suc. Poniente,Cadena Farmacéutica,Tuxtla Gutiérrez
+25,Farmacias Guadalajara - Suc. 1,Cadena Farmacéutica,Tapachula
+26,Farmacias Guadalajara - Suc. 2,Cadena Farmacéutica,Tapachula
+27,Farmacias Guadalajara - Suc. 3,Cadena Farmacéutica,San Cristóbal
+28,Farmacias Guadalajara - Suc. 4,Cadena Farmacéutica,Comitán
+29,Farmacias Benavides - Suc. 1,Cadena Farmacéutica,Tuxtla Gutiérrez
+30,Farmacias Benavides - Suc. 2,Cadena Farmacéutica,Tapachula
+31,Hospital General de Zona 1,Sector Público,Tuxtla Gutiérrez
+32,Hospital General de Zona 2,Sector Público,Tuxtla Gutiérrez
+33,Unidad Médica Familiar 11,Sector Público,Tuxtla Gutiérrez
+34,Unidad Médica Familiar 12,Sector Público,San Cristóbal
+35,Hospital Rural IMSS Bienestar - Suc. 1,Sector Público,Ocosingo
+36,Hospital Rural IMSS Bienestar - Suc. 2,Sector Público,Palenque
+37,Distribuidora Nacional Farma,Distribuidor,Nacional
+38,Logística y Suministros Farma,Distribuidor,Regional
+39,Abastecedora del Sureste,Distribuidor,Regional
+40,Insumos Médicos de Chiapas,Distribuidor,Regional
+41,Farmacia Independiente San Juan,Farmacia Independiente,Chiapa de Corzo
+42,Farmacia Independiente La Paz,Farmacia Independiente,Berriozábal
+43,Botica del Centro,Farmacia Independiente,Ocozocoautla
+44,Farmacia Santa Fe,Farmacia Independiente,Cintalapa
+45,Farmacia La Guadalupana,Farmacia Independiente,Villaflores
+46,Farmacia La Fe,Farmacia Independiente,Tonalá
+47,Farmacia Arriaga Salud,Farmacia Independiente,Arriaga
+48,Farmacia Huixtla,Farmacia Independiente,Huixtla
+49,Farmacia Tapachula Centro,Farmacia Independiente,Tapachula
+50,Farmacia Unión,Farmacia Independiente,Unión Juárez
+51,Clínica Privada Santa Cecilia,Hospital Privado,Tuxtla Gutiérrez
+52,Clínica Privada Los Ángeles,Hospital Privado,Tuxtla Gutiérrez
+53,Sanatorio San José,Hospital Privado,San Cristóbal
+54,Clínica del Carmen,Hospital Privado,Comitán
+55,Hospital Santa Lucía,Hospital Privado,Tapachula
+56,Clínica Médica del Valle,Hospital Privado,Tuxtla Gutiérrez
+57,Farmacia Hospitalaria Centro,Farmacia Especializada,Tuxtla Gutiérrez
+58,Farmacia Dermatológica Sur,Farmacia Especializada,Tapachula
+59,Botica Homeopática,Farmacia Independiente,Tuxtla Gutiérrez
+60,Farmacia Popular,Farmacia Independiente,San Cristóbal
+61,Farmacia del Pueblo,Farmacia Independiente,Palenque
+62,Centro de Salud Urbano 1,Sector Público,Tuxtla Gutiérrez
+63,Centro de Salud Urbano 2,Sector Público,Tuxtla Gutiérrez
+64,Centro de Salud Urbano 3,Sector Público,Tapachula
+65,Hospital de la Mujer,Sector Público,Tuxtla Gutiérrez
+66,Farmacias del Ahorro - Suc. Centro,Cadena Farmacéutica,San Cristóbal
+67,Farmacias del Ahorro - Suc. Plaza,Cadena Farmacéutica,Tuxtla Gutiérrez
+68,Farmacias del Ahorro - Suc. Hospital,Cadena Farmacéutica,Tuxtla Gutiérrez
+69,Farmacias del Ahorro - Suc. Mercado,Cadena Farmacéutica,Tonalá
+70,Farmacias Guadalajara - Suc. 5,Cadena Farmacéutica,Tuxtla Gutiérrez
+71,Farmacias Guadalajara - Suc. 6,Cadena Farmacéutica,Tuxtla Gutiérrez
+72,Farmacias Guadalajara - Suc. 7,Cadena Farmacéutica,Comitán
+73,Farmacias Benavides - Suc. 3,Cadena Farmacéutica,San Cristóbal
+74,Farmacia Independiente El Rosario,Farmacia Independiente,Chiapas
+75,Farmacia Independiente La Luz,Farmacia Independiente,Chiapas
+76,Farmacia Independiente El Sol,Farmacia Independiente,Chiapas
+77,Farmacia Independiente La Bendición,Farmacia Independiente,Chiapas
+78,Farmacia Independiente San Francisco,Farmacia Independiente,Chiapas
+79,Farmacia Independiente San Judas,Farmacia Independiente,Chiapas
+80,Farmacia Independiente del Valle,Farmacia Independiente,Chiapas
+81,Distribuidora Médica del Norte,Distribuidor,Nacional
+82,Distribuidora Médica del Sur,Distribuidor,Nacional
+83,Logística Hospitalaria,Distribuidor,Regional
+84,Almacenes de Salud,Distribuidor,Regional
+85,Clínica Privada San Ángel,Hospital Privado,Tuxtla Gutiérrez
+86,Clínica Privada La Asunción,Hospital Privado,Tapachula
+87,Clínica Privada San Miguel,Hospital Privado,San Cristóbal
+88,Sanatorio Médico La Fe,Hospital Privado,Comitán
+89,Centro Médico del Sur,Hospital Privado,Tuxtla Gutiérrez
+90,Farmacia Dermatológica Norte,Farmacia Especializada,Tuxtla Gutiérrez
+91,Farmacia Dermatológica Poniente,Farmacia Especializada,Tuxtla Gutiérrez
+92,Farmacia Especializada Onco,Farmacia Especializada,Tuxtla Gutiérrez
+93,Farmacia Especializada Cardio,Farmacia Especializada,Tapachula
+94,Centro de Salud Rural A,Sector Público,Chiapas
+95,Centro de Salud Rural B,Sector Público,Chiapas
+96,Centro de Salud Rural C,Sector Público,Chiapas
+97,Centro de Salud Rural D,Sector Público,Chiapas
+98,Hospital General de Zona 3,Sector Público,Tapachula
+99,Hospital General de Zona 4,Sector Público,San Cristóbal
+100,Unidad Médica Familiar 13,Sector Público,Tapachula
+101,Farmacia del Hospital Militar,Sector Público,Tuxtla Gutiérrez
+102,Botica de la Salud,Farmacia Independiente,Chiapas
+103,Farmacia Los Reyes,Farmacia Independiente,Chiapas
+104,Farmacia La Esperanza 2,Farmacia Independiente,Chiapas
+105,Farmacia del Parque,Farmacia Independiente,Chiapas
+106,Farmacia del Sol,Farmacia Independiente,Chiapas
+107,Farmacia San Rafael,Farmacia Independiente,Chiapas
+108,Farmacia La Cruz,Farmacia Independiente,Chiapas
+109,Farmacia San Pedro,Farmacia Independiente,Chiapas
+110,Farmacia San Mateo,Farmacia Independiente,Chiapas
+111,Distribuidora del Centro,Distribuidor,Regional
+112,Abastecedora del Istmo,Distribuidor,Regional
+113,Clínica del Bienestar,Hospital Privado,Tuxtla Gutiérrez
+114,Sanatorio del Sol,Hospital Privado,Tapachula
+115,Farmacia Especializada Pediatría,Farmacia Especializada,Tuxtla Gutiérrez
+116,Farmacia Especializada Geria,Farmacia Especializada,Tuxtla Gutiérrez
+117,Centro de Salud Rural E,Sector Público,Chiapas
+118,Centro de Salud Rural F,Sector Público,Chiapas
+119,Hospital General de Zona 5,Sector Público,Comitán
+120,Unidad Médica Familiar 14,Sector Público,Tuxtla Gutiérrez
