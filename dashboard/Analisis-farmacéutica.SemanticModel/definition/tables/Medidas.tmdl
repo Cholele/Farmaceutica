@@ -1,7 +1,7 @@
 table Medidas
 	lineageTag: 8a219037-fb82-444c-814b-6ff85c733197
 
-	measure  Meta_%Cumplimiento = DIVIDE([Monto Total], [Meta_Total], 0) --Calcula el porcentaje de cumplimiento de la meta
+	measure Meta_%Cumplimiento = DIVIDE([Monto Total], [Meta_Total], 0) --Calcula el porcentaje de cumplimiento de la meta
 		formatString: 0%;-0%;0%
 		displayFolder: Metas\Cumplimiento
 		lineageTag: 654c44d2-e4cf-4a2a-9494-90fb2b0e989c
@@ -115,10 +115,9 @@ table Medidas
 
 		changedProperty = IsHidden
 
-	measure Meta_Resta_Diff = ```
+	measure Meta_Resta_Diff =
 			-- Calcula la diferencia entre la meta total y el monto total
 			[Meta_Total] - [Monto Total]
-			```
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: Metas\Cumplimiento
 		lineageTag: a4a4cbb8-9d0f-464f-96d7-3c9c01b81b25
