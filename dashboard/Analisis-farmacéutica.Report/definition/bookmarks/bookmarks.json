@@ -10,29 +10,11 @@
       ]
     },
     {
-      "name": "d4d4fa47e609d1864750",
-      "displayName": "P1_FP",
-      "children": [
-        "9eba1ca7454d20645085",
-        "9e8edc7e620db423200c",
-        "379b2a853b980500b2b9"
-      ]
-    },
-    {
       "name": "89d2bd816b9412b8b792",
       "displayName": "P2_FP_OC",
       "children": [
         "6bdcdb80e4999250034e",
         "568cf76699e4ca217233"
-      ]
-    },
-    {
-      "name": "891fdb3cca33dc58e51b",
-      "displayName": "P2_FP",
-      "children": [
-        "6f341fc576369be15a99",
-        "323f35470a00496b7945",
-        "70109624ed44032b17ca"
       ]
     }
   ]

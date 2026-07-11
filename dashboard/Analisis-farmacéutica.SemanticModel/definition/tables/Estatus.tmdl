@@ -1,0 +1,48 @@
+table Estatus
+	lineageTag: c0f4f156-39fc-4c1c-841d-5427f2b189f0
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c9999777-4bfc-4e7d-a782-d68222f5c90b
+		summarizeBy: none
+		sourceColumn: ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre
+		dataType: string
+		lineageTag: 8f8c6df6-8c0d-48ae-b11b-9fe5ca4bd337
+		summarizeBy: none
+		sourceColumn: Nombre
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripcion
+		dataType: string
+		lineageTag: 7b9aee7e-d3da-4ed8-a9a5-db7132a8d99d
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Estatus = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vR3OhNUpHCgzBRLTvuiJ_REoFeGf-h53UJhbzqlRaRSpzJyWdyS_oh17O2pvxIcH1--GNsQ_TzWSWFA/pub?output=csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", Int64.Type}, {"Nombre", type text}, {"Descripcion", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

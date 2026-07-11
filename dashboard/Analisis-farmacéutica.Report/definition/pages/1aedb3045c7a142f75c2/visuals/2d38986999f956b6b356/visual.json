@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2d38986999f956b6b356",
+  "position": {
+    "x": 1495,
+    "y": 130,
+    "z": 8500,
+    "height": 530.18155410312272,
+    "width": 851.48046168822145,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Panel - Filtros",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

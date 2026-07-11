@@ -52,7 +52,7 @@ CREATE TABLE Dim_Clientes (
 CREATE TABLE Dim_Productos (
     ID NVARCHAR(20) PRIMARY KEY,
     Nombre NVARCHAR(100),
-    FamiliaTerapeutica NVARCHAR(50), -- Tu "Ramo"
+    FamiliaTerapeutica NVARCHAR(50), 
     Tipo NVARCHAR(50),        -- Patente o Genérico
     Presentacion NVARCHAR(50)
 );
@@ -67,21 +67,11 @@ CREATE TABLE Fact_Ventas (
     Producto NVARCHAR(20),
     Monto DECIMAL(18, 2),
     Unidades INT,
-    Estatus NVARCHAR(20),         -- Nuevo o Renovado
+    Estatus INT,         
     
     -- Relaciones (Foreign Keys)
     FOREIGN KEY (DateKey) REFERENCES Dim_Calendario(DateKey),
     FOREIGN KEY (Agente) REFERENCES Dim_Agentes(ID),
     FOREIGN KEY (Cliente) REFERENCES Dim_Clientes(ID),
     FOREIGN KEY (Producto) REFERENCES Dim_Productos(ID)
-);
-
-
-
--- 6. Tabla de Metas (Para comparar vs. Ventas)
-CREATE TABLE Fact_Metas (
-    ID INT PRIMARY KEY IDENTITY(1,1),
-    DateKey VARCHAR(8),
-    Meta DECIMAL(18, 2),   -- Esto es el monto de la meta
-    FOREIGN KEY (DateKey) REFERENCES Dim_Calendario(DateKey)
 );

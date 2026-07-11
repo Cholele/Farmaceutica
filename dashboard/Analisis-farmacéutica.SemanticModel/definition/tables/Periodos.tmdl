@@ -13,7 +13,6 @@ table Periodos
 		annotation SummarizationSetBy = Automatic
 
 	column 'Periodos Fields'
-		isHidden
 		lineageTag: 2f71aedb-bb6d-476a-a033-fcd6f722105f
 		summarizeBy: none
 		sourceColumn: [Value2]
@@ -28,7 +27,6 @@ table Periodos
 		annotation SummarizationSetBy = Automatic
 
 	column 'Periodos Order'
-		isHidden
 		formatString: 0
 		lineageTag: db2ccbea-771c-475f-970b-ab9ef9df4013
 		summarizeBy: sum

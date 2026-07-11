@@ -8,6 +8,8 @@ table Ventas
 		summarizeBy: count
 		sourceColumn: ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Folio
@@ -15,6 +17,8 @@ table Ventas
 		lineageTag: 89febaa5-1305-492b-b6cf-22541196f00c
 		summarizeBy: none
 		sourceColumn: Folio
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -24,6 +28,8 @@ table Ventas
 		summarizeBy: none
 		sourceColumn: DateKey
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Agente
@@ -31,6 +37,8 @@ table Ventas
 		lineageTag: 89fedb22-3fc5-4ed8-9ebe-7f389f8b288a
 		summarizeBy: none
 		sourceColumn: Agente
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -41,6 +49,8 @@ table Ventas
 		summarizeBy: none
 		sourceColumn: Cliente
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Producto
@@ -48,6 +58,8 @@ table Ventas
 		lineageTag: 93f66107-0e98-421c-8a60-9f8642a55483
 		summarizeBy: none
 		sourceColumn: Producto
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -57,6 +69,8 @@ table Ventas
 		lineageTag: a04b88b8-8979-46da-a1d1-a5d8fc6c0fdd
 		summarizeBy: sum
 		sourceColumn: Monto
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -69,25 +83,53 @@ table Ventas
 		summarizeBy: sum
 		sourceColumn: Unidades
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Estatus
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 070f57b9-7589-4d44-b032-5c2cc9445f7b
 		summarizeBy: none
 		sourceColumn: Estatus
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 129bfdc8-1174-4856-b726-017eda2ca3f0
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variation
+			isDefault
+			relationship: 22b4ea47-caf5-4425-b9f1-80df73ecf898
+			defaultHierarchy: LocalDateTable_be976a43-0017-49d0-b894-42fe158cd66d.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition Ventas = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    Source = Sql.Database(ServerName, "BD_Farmaceutica"),
 				    dbo_Fact_Ventas = Source{[Schema="dbo",Item="Fact_Ventas"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(dbo_Fact_Ventas,{{"Monto", Currency.Type}})
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_Fact_Ventas,{{"Monto", Currency.Type}}),
+				    #"Duplicated Column" = Table.DuplicateColumn(#"Changed Type", "DateKey", "DateKey - Copy"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Duplicated Column",{"ID", "DateKey - Copy", "Folio", "DateKey", "Agente", "Cliente", "Producto", "Monto", "Unidades", "Estatus", "Dim_Agentes", "Dim_Calendario", "Dim_Clientes", "Dim_Productos"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"DateKey - Copy", "Fecha"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Fecha", type date}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type1",{{"Fecha", Order.Descending}})
 				in
-				    #"Changed Type"
+				    #"Sorted Rows"
 
 	annotation PBI_NavigationStepName = Navigation
 

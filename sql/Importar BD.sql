@@ -44,21 +44,8 @@ WITH (
     TABLOCK               
 );
 
-delete from Fact_Ventas
-
 BULK INSERT Fact_Ventas
 FROM 'C:\data\Fact_Ventas.csv'
-WITH (
-    FORMAT = 'CSV',
-    FIRSTROW = 2,        
-    FIELDTERMINATOR = ',',
-    ROWTERMINATOR = '\n', 
-    CODEPAGE = '65001',   
-    TABLOCK               
-);
-
-BULK INSERT Fact_Metas
-FROM 'C:\data\Fact_Metas.csv'
 WITH (
     FORMAT = 'CSV',
     FIRSTROW = 2,        

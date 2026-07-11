@@ -6,11 +6,19 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+queryGroup 'Transform File from Metas x Producto'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Metas x Producto\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Medidas","Agentes","Calendario","Clientes","Productos","Ventas","Metas"]
+annotation PBI_QueryOrder = ["ServerName","Medidas","Agentes","Calendario","Clientes","Productos","Ventas","Metas","Estatus","LocalPath","Metas x Producto","Sample File","Parameter1","Transform Sample File","Transform File"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","TMDL-Extension"]
 
 ref table Medidas
 ref table Periodos
@@ -18,11 +26,13 @@ ref table Agentes
 ref table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 ref table LocalDateTable_84862e50-a2fc-4b09-8471-0a1a99d34f05
 ref table Calendario
-ref table LocalDateTable_e62b10ac-321f-40ea-8092-520249385701
 ref table Clientes
 ref table Productos
 ref table Ventas
 ref table Metas
+ref table Estatus
+ref table 'Metas x Producto'
+ref table LocalDateTable_be976a43-0017-49d0-b894-42fe158cd66d
 
 ref cultureInfo en-US
 

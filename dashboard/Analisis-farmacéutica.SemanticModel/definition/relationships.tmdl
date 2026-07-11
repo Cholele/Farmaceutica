@@ -3,11 +3,6 @@ relationship 2e6282d2-6387-4108-97ad-4fa1229fe4e4
 	fromColumn: Agentes.FechaIngreso
 	toColumn: LocalDateTable_84862e50-a2fc-4b09-8471-0a1a99d34f05.Date
 
-relationship f04ef6bc-3ec3-4195-83db-742523ce0258
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Calendario.Fecha
-	toColumn: LocalDateTable_e62b10ac-321f-40ea-8092-520249385701.Date
-
 relationship 7eef3ab2-03ce-44e7-966a-f61b0e2c3797
 	fromColumn: Ventas.Agente
 	toColumn: Agentes.ID
@@ -37,4 +32,21 @@ relationship 277803ef-5f80-cb7a-cc88-b672793132b9
 	fromCardinality: one
 	fromColumn: Metas.DateKey
 	toColumn: Calendario.DateKey
+
+relationship 5c0fb484-7193-9b0e-fc3c-68710b8b428c
+	fromColumn: Ventas.Estatus
+	toColumn: Estatus.ID
+
+relationship 5c3508d8-c2f5-6bba-5d26-6a380924f84e
+	fromColumn: 'Metas x Producto'.DateKey
+	toColumn: Calendario.DateKey
+
+relationship 22b4ea47-caf5-4425-b9f1-80df73ecf898
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Ventas.Fecha
+	toColumn: LocalDateTable_be976a43-0017-49d0-b894-42fe158cd66d.Date
+
+relationship eb547741-1344-eaf4-ff9f-6a853d5f8508
+	fromColumn: 'Metas x Producto'.Producto
+	toColumn: Productos.ID
 

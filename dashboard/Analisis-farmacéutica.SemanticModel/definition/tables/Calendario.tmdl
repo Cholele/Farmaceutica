@@ -1,17 +1,16 @@
 table Calendario
 	lineageTag: 38a6e178-8b55-4577-9d82-5d29e578f2cf
+	dataCategory: Time
 
 	column Fecha
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 15c764bb-ffcb-4f8f-8410-85d3e3faba44
 		summarizeBy: none
 		sourceColumn: Fecha
 
-		variation Variation
-			isDefault
-			relationship: f04ef6bc-3ec3-4195-83db-742523ce0258
-			defaultHierarchy: LocalDateTable_e62b10ac-321f-40ea-8092-520249385701.'Date Hierarchy'
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,6 +22,8 @@ table Calendario
 		summarizeBy: none
 		sourceColumn: DateKey
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Year
@@ -31,6 +32,8 @@ table Calendario
 		lineageTag: cdf51867-ffd5-4685-97e6-3d43973d59bb
 		summarizeBy: sum
 		sourceColumn: Year
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -41,6 +44,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: Semestre
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Cuatrimestre
@@ -49,6 +54,8 @@ table Calendario
 		lineageTag: d7fca4c5-d0a8-4f15-9154-347df26e77ff
 		summarizeBy: sum
 		sourceColumn: Cuatrimestre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -59,6 +66,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: Trimestre
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Bimestre
@@ -67,6 +76,8 @@ table Calendario
 		lineageTag: a0696afa-d48d-4c9a-a76e-a1b5a02c8ac7
 		summarizeBy: sum
 		sourceColumn: Bimestre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -77,6 +88,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: Month
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column MonthName
@@ -84,6 +97,11 @@ table Calendario
 		lineageTag: 553ebbe1-55e7-431c-b156-4b683028a578
 		summarizeBy: none
 		sourceColumn: MonthName
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -92,6 +110,11 @@ table Calendario
 		lineageTag: 6b3b7d3f-a052-47f8-9fba-25d79178720f
 		summarizeBy: none
 		sourceColumn: MonthShort
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -100,6 +123,8 @@ table Calendario
 		lineageTag: 24c191a8-42e3-48c4-8d1f-27404d8f13fc
 		summarizeBy: none
 		sourceColumn: Season
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -110,6 +135,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: Week
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Day
@@ -119,6 +146,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: Day
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column DayName
@@ -127,6 +156,8 @@ table Calendario
 		summarizeBy: none
 		sourceColumn: DayName
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column DayShort
@@ -134,6 +165,8 @@ table Calendario
 		lineageTag: b1ddbb00-513d-4c49-a9c8-123a93038923
 		summarizeBy: none
 		sourceColumn: DayShort
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -144,6 +177,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: MonthOfSemestre
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column MonthOfCuatrimestre
@@ -152,6 +187,8 @@ table Calendario
 		lineageTag: 5259887f-475a-4520-bc59-66a17dc00546
 		summarizeBy: sum
 		sourceColumn: MonthOfCuatrimestre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -162,6 +199,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: MonthOfTrimestre
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column MonthOfBimestre
@@ -170,6 +209,8 @@ table Calendario
 		lineageTag: 3f83d986-f1a3-48c4-bea3-77d3e3f48c45
 		summarizeBy: sum
 		sourceColumn: MonthOfBimestre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -180,6 +221,8 @@ table Calendario
 		summarizeBy: none
 		sourceColumn: IsWeekend
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column IsWeekday
@@ -188,6 +231,8 @@ table Calendario
 		lineageTag: 18aa7e36-f137-481d-8f05-43b815026d33
 		summarizeBy: none
 		sourceColumn: IsWeekday
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -198,6 +243,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: WeekOfCuatrimestre
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column WeekOfTrimestre
@@ -206,6 +253,8 @@ table Calendario
 		lineageTag: b3c075f4-bb6c-4405-a481-7f630522e166
 		summarizeBy: sum
 		sourceColumn: WeekOfTrimestre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -216,16 +265,18 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: WeekOfMonth
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Calendario = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    Source = Sql.Database(ServerName, "BD_Farmaceutica"),
 				    dbo_Dim_Calendario = Source{[Schema="dbo",Item="Dim_Calendario"]}[Data],
 				    #"Duplicated Column" = Table.DuplicateColumn(dbo_Dim_Calendario, "DateKey", "DateKey - Copy"),
-				    #"Reordered Columns" = Table.ReorderColumns(#"Duplicated Column",{"DateKey - Copy", "DateKey", "Year", "Semestre", "Cuatrimestre", "Trimestre", "Bimestre", "Month", "MonthName", "MonthShort", "Season", "Week", "Day", "DayName", "DayShort", "MonthOfSemestre", "MonthOfCuatrimestre", "MonthOfTrimestre", "MonthOfBimestre", "IsWeekend", "IsWeekday", "WeekOfCuatrimestre", "WeekOfTrimestre", "WeekOfMonth", "Fact_Metas", "Fact_Ventas"}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Duplicated Column",{"DateKey - Copy", "DateKey", "Year", "Semestre", "Cuatrimestre", "Trimestre", "Bimestre", "Month", "MonthName", "MonthShort", "Season", "Week", "Day", "DayName", "DayShort", "MonthOfSemestre", "MonthOfCuatrimestre", "MonthOfTrimestre", "MonthOfBimestre", "IsWeekend", "IsWeekday", "WeekOfCuatrimestre", "WeekOfTrimestre", "WeekOfMonth", "Fact_Ventas"}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"DateKey - Copy", "Fecha"}}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Fecha", type date}})
 				in

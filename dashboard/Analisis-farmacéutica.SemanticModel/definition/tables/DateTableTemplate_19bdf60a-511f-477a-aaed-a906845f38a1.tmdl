@@ -1,11 +1,9 @@
 table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
-	isHidden
 	isPrivate
 	lineageTag: 3df0fe0c-9e4c-4168-b1c2-3e57b51b42f2
 
 	column Date
 		dataType: dateTime
-		isHidden
 		formatString: General Date
 		lineageTag: e47f297f-f4d7-4628-95bd-0bd1f54e10de
 		dataCategory: PaddedDateTableDates
@@ -17,7 +15,6 @@ table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 
 	column Year = YEAR([Date])
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: fb280a41-4413-489d-b99c-0f5e52a099ac
 		dataCategory: Years
@@ -29,7 +26,6 @@ table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 
 	column MonthNo = MONTH([Date])
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: 66aa3789-5ef2-486e-9332-d0edbd98bfc0
 		dataCategory: MonthOfYear
@@ -41,7 +37,6 @@ table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 
 	column Month = FORMAT([Date], "MMMM")
 		dataType: string
-		isHidden
 		lineageTag: 6ee82aaa-2dac-4d4c-b93d-d53b261f78d1
 		dataCategory: Months
 		summarizeBy: none
@@ -53,7 +48,6 @@ table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 
 	column QuarterNo = INT(([MonthNo] + 2) / 3)
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: 390286cf-19d9-4035-a41e-02cdd8adb55f
 		dataCategory: QuarterOfYear
@@ -65,7 +59,6 @@ table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 
 	column Quarter = "Qtr " & [QuarterNo]
 		dataType: string
-		isHidden
 		lineageTag: 6cd9abe6-361c-4fe5-883d-45846c423b25
 		dataCategory: Quarters
 		summarizeBy: none
@@ -77,7 +70,6 @@ table DateTableTemplate_19bdf60a-511f-477a-aaed-a906845f38a1
 
 	column Day = DAY([Date])
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: e4d8122c-b30a-4fd4-8a1b-7d04f563b9f8
 		dataCategory: DayOfMonth

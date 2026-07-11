@@ -8,6 +8,8 @@ table Clientes
 		summarizeBy: none
 		sourceColumn: ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Nombre
@@ -15,6 +17,8 @@ table Clientes
 		lineageTag: 418bc041-8d5f-49c2-85a7-2e08630438bf
 		summarizeBy: none
 		sourceColumn: Nombre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -24,6 +28,8 @@ table Clientes
 		summarizeBy: none
 		sourceColumn: Tipo
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Region
@@ -32,13 +38,15 @@ table Clientes
 		summarizeBy: none
 		sourceColumn: Region
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Clientes = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    Source = Sql.Database(ServerName, "BD_Farmaceutica"),
 				    dbo_Dim_Clientes = Source{[Schema="dbo",Item="Dim_Clientes"]}[Data]
 				in
 				    dbo_Dim_Clientes

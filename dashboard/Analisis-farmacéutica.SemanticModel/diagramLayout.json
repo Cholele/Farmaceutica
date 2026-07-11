@@ -5,13 +5,13 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 61.33278315690935
+        "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 2701.4326763020426,
-            "y": 386.5667221000154
+            "x": 2079.1655115947351,
+            "y": 118.01997500825178
           },
           "nodeIndex": "Medidas",
           "nodeLineageTag": "8a219037-fb82-444c-814b-6ff85c733197",
@@ -19,12 +19,12 @@
             "height": 104,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 2973.3911874538962,
-            "y": 382.62503350458366
+            "x": 2267.6132245992353,
+            "y": 136.84293142420657
           },
           "nodeIndex": "Periodos",
           "nodeLineageTag": "a44136e2-1356-4baf-9276-9a478cbfae51",
@@ -32,12 +32,12 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 5
+          "zIndex": 6
         },
         {
           "location": {
-            "x": 1340.2078806210084,
-            "y": 672.48498925215563
+            "x": 1315.4041822459244,
+            "y": 1062.579518242112
           },
           "nodeIndex": "Agentes",
           "nodeLineageTag": "db9f6688-8a07-42a8-add0-d2cbd68a98a3",
@@ -45,12 +45,12 @@
             "height": 186.47070997722687,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 2
         },
         {
           "location": {
-            "x": 340.64175256385204,
-            "y": 284.11509047823404
+            "x": 545.83598457591,
+            "y": 505.09349418352713
           },
           "nodeIndex": "Calendario",
           "nodeLineageTag": "38a6e178-8b55-4577-9d82-5d29e578f2cf",
@@ -58,12 +58,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 931.58687599258531,
-            "y": 0
+            "x": 954.13569269720688,
+            "y": 261.56627377361224
           },
           "nodeIndex": "Clientes",
           "nodeLineageTag": "5ca15b9c-c8e3-4968-806c-593b8a52a846",
@@ -71,11 +71,11 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 42.842751738781431,
+            "x": 818.52204637776981,
             "y": 0
           },
           "nodeIndex": "Metas",
@@ -88,8 +88,8 @@
         },
         {
           "location": {
-            "x": 778.33196111208179,
-            "y": 918.05534647790171
+            "x": 875.29187294195538,
+            "y": 1093.9361167739514
           },
           "nodeIndex": "Productos",
           "nodeLineageTag": "0d71eb48-d9e8-43d4-8263-88b0d6fd15b6",
@@ -97,12 +97,12 @@
             "height": 206.76464501138662,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 9
         },
         {
           "location": {
-            "x": 866.09985378074362,
-            "y": 399.114055671805
+            "x": 1071.2940857928015,
+            "y": 620.09245937709807
           },
           "nodeIndex": "Ventas",
           "nodeLineageTag": "9009781a-1618-4b67-a65d-212c3d2a407c",
@@ -110,11 +110,37 @@
             "height": 296,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1386.752227334237,
+            "y": 346.60733217598926
+          },
+          "nodeIndex": "Estatus",
+          "nodeLineageTag": "c0f4f156-39fc-4c1c-841d-5427f2b189f0",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 129.71569019879553,
+            "y": 120.39357348208267
+          },
+          "nodeIndex": "Metas x Producto",
+          "nodeLineageTag": "16897fd7-5f06-4f2c-880b-90f5f6b710de",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 44.348225146334777,
+      "zoomValue": 50,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

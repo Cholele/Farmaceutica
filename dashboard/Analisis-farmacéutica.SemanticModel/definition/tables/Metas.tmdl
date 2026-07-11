@@ -8,6 +8,8 @@ table Metas
 		summarizeBy: count
 		sourceColumn: ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column DateKey
@@ -16,6 +18,8 @@ table Metas
 		lineageTag: 98a33828-cc60-4017-adca-fafaa30da561
 		summarizeBy: none
 		sourceColumn: DateKey
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -26,6 +30,8 @@ table Metas
 		summarizeBy: sum
 		sourceColumn: Meta
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
@@ -34,7 +40,7 @@ table Metas
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\data\Fact_metas.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(LocalPath & "Fact_metas.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID", Int64.Type}, {"DateKey", Int64.Type}, {"Meta", Currency.Type}})
 				in

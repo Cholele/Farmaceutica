@@ -7,6 +7,8 @@ table Agentes
 		summarizeBy: none
 		sourceColumn: ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Nombre
@@ -14,6 +16,8 @@ table Agentes
 		lineageTag: 67c1b560-cb9c-48e7-898a-fa207520edb8
 		summarizeBy: none
 		sourceColumn: Nombre
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,11 +27,13 @@ table Agentes
 		summarizeBy: none
 		sourceColumn: Territorio
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column FechaIngreso
 		dataType: dateTime
-		formatString: Long Date
+		formatString: dd/mm/yyyy
 		lineageTag: 39712564-428b-48af-aaf0-577375653dac
 		summarizeBy: none
 		sourceColumn: FechaIngreso
@@ -37,9 +43,13 @@ table Agentes
 			relationship: 2e6282d2-6387-4108-97ad-4fa1229fe4e4
 			defaultHierarchy: LocalDateTable_84862e50-a2fc-4b09-8471-0a1a99d34f05.'Date Hierarchy'
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column Genero
 		dataType: string
@@ -47,18 +57,22 @@ table Agentes
 		summarizeBy: none
 		sourceColumn: Genero
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	partition Agentes = m
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("Cholele", "BD_Farmaceutica"),
+				    Source = Sql.Database(ServerName, "BD_Farmaceutica"),
 				    dbo_Dim_Agentes = Source{[Schema="dbo",Item="Dim_Agentes"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(dbo_Dim_Agentes,{{"FechaIngreso", type date}}),
 				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Nombre", Order.Ascending}})
 				in
 				    #"Sorted Rows"
+
+	changedProperty = IsHidden
 
 	annotation PBI_NavigationStepName = Navigation
 
